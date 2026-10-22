@@ -4,7 +4,10 @@ export default function Header() {
     return (
         <header>
             <h1>{title}</h1>
-            <p>Activiteiten voor studenten</p>
+            <nav>
+                <a href="#activiteiten">Activiteiten</a>
+                <a href="#info">Info</a>
+            </nav>
         </header>
-    )
+    );
 }
