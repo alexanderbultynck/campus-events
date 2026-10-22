@@ -1,5 +1,9 @@
 export default function Footer() {
     return (
-        <footer className="footer-inner site-footer">© 2026 Campus Events</footer>
+        <footer className="site-footer">
+            <div className="footer-inner">
+                <p>© 2026 Campus Events</p>
+            </div>
+        </footer>
     );
 }
