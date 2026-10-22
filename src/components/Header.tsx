@@ -2,9 +2,9 @@ export default function Header() {
     const title = 'Campus events';
 
     return (
-        <header>
-            <h1>{title}</h1>
-            <nav>
+        <header className="site-header header-inner">
+            <h1 className="brand">{title}</h1>
+            <nav className="site-nav">
                 <a href="#activiteiten">Activiteiten</a>
                 <a href="#info">Info</a>
             </nav>
