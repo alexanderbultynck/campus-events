@@ -7,14 +7,13 @@ interface ActivityCardProps {
 
 export default function ActivityCard({ activity, featured = false }: ActivityCardProps) {
     const availability = activity.capacity === 0 ? 'Volzet' : `${activity.capacity} plaatsen`;
-    const cardClassName = featured 
-    ? 'activity-card activity-card--featured'
-    : 'activity-card';
+    const cardClassName = featured
+        ? 'activity-card activity-card--featured'
+        : 'activity-card';
 
     const statusClassName = activity.capacity === 0
-    ? 'activity-status activity-status--full'
-    : 'activity-status';
-
+        ? 'activity-status activity-status--full'
+        : 'activity-status';
 
     return (
         <article className={cardClassName}>
@@ -27,5 +26,5 @@ export default function ActivityCard({ activity, featured = false }: ActivityCar
             <p className="activity-meta">Locatie: {activity.location}</p>
             <p className={statusClassName}>{availability}</p>
         </article>
-    )
+    );
 }
