@@ -1,4 +1,8 @@
-export default function Header() {
+interface HeaderProps {
+    favoriteCount: number;
+}
+
+export default function Header({ favoriteCount }: HeaderProps) {
     const title = 'Campus events';
 
     return (
@@ -9,6 +13,7 @@ export default function Header() {
                     <a href="#activiteiten">Activiteiten</a>
                     <a href="#info">Info</a>
                 </nav>
+                <p className="favorite-count">Favorieten: {favoriteCount}</p>
             </div>
         </header>
     );

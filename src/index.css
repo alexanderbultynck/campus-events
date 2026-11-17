@@ -123,18 +123,6 @@ a {
   padding-block: 1.5rem;
 }
 
-@media (max-width: 600px) {
-  .header-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    padding-block: 1rem;
-  }
-
-  .hero {
-    padding: 1.5rem;
-  }
-}
-
 .activity-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -168,6 +156,106 @@ a {
 
 @media (max-width: 650px) {
   .activity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-block: 1rem;
+  }
+
+  .hero {
+    padding: 1.5rem;
+  }
+}
+
+.favorite-count {
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid #d5dfea;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.filter-field input,
+.filter-field select {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #8b9eb3;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.card-actions button,
+.selection-detail button {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #235a8d;
+  border-radius: 6px;
+  color: #174a77;
+  background: #eef6fd;
+  cursor: pointer;
+  font: inherit;
+}
+
+.card-actions button[aria-pressed="true"] {
+  background: #235a8d;
+  color: #fff;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #da8a18;
+  outline-offset: 2px;
+}
+
+.result-count {
+  color: #475569;
+}
+
+.selection-detail {
+  background: #fff;
+  border: 1px solid #d5dfea;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+@media (max-width: 650px) {
+  .filters {
     grid-template-columns: 1fr;
   }
 }
