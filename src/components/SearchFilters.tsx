@@ -34,17 +34,15 @@ export default function SearchFilters({ query, category, onlyAvailable, onQueryC
                     <option value="Studie">Studie</option>
                 </select>
             </div>
-            <div className="filter-field">
-                <label htmlFor="checkbox" className="checkbox-field">
-                    <input
-                        type="checkbox"
-                        name="checkbox"
-                        id="checkbox"
-                        checked={onlyAvailable}
-                        onChange={(event) => onAvailableChange(event.currentTarget.checked)} />
-                    Alleen activiteiten met vrije plaatsen
-                </label>
-            </div>
+            <label htmlFor="checkbox" className="checkbox-field">
+                <input
+                    type="checkbox"
+                    name="checkbox"
+                    id="checkbox"
+                    checked={onlyAvailable}
+                    onChange={(event) => onAvailableChange(event.currentTarget.checked)} />
+                Alleen activiteiten met vrije plaatsen
+            </label>
         </div>
-    )
+    );
 }

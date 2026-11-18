@@ -24,7 +24,7 @@ export default function App() {
 
   const favoriteCount = favoriteIds.length;
   const featuredActivity = activities.find((activity) => activity.featured === true);
-  const selectedActivity = activities.find((activity) => activity.id === selectedId)
+  const selectedActivity = activities.find((activity) => activity.id === selectedId);
 
   function toggleFavorite(id: string): void {
     setFavoriteIds((prev) =>
@@ -62,7 +62,7 @@ export default function App() {
             {visibleActivities.length} van {activities.length} activiteiten zichtbaar
           </p>
           <ActivityList
-            activities={activities}
+            activities={visibleActivities}
             favoriteIds={favoriteIds}
             selectedId={selectedId}
             onToggleFavorite={toggleFavorite}
