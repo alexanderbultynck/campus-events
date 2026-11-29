@@ -7,6 +7,7 @@ interface ActivityCardProps {
     isSelected: boolean;
     onToggleFavorite: (id: string) => void;
     onSelect: (id: string) => void;
+    onEdit: (id: string) => void;
 }
 
 export default function ActivityCard({
@@ -15,7 +16,8 @@ export default function ActivityCard({
     isFavorite,
     isSelected,
     onToggleFavorite,
-    onSelect
+    onSelect,
+    onEdit
 }: ActivityCardProps) {
     const availability = activity.capacity === 0 ? 'Volzet' : `${activity.capacity} plaatsen`;
 
@@ -38,6 +40,12 @@ export default function ActivityCard({
             <p className="activity-meta">Locatie: {activity.location}</p>
             <p className={statusClassName}>{availability}</p>
             <div className="card-actions">
+                <button
+                    type="button"
+                    className="edit-button"
+                    onClick={() => onEdit(activity.id)}>
+                    Bewerk
+                </button>
                 <button
                     type="button"
                     aria-pressed={isFavorite}

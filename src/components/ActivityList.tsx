@@ -7,6 +7,7 @@ interface ActivityListProps {
     selectedId: string | null;
     onToggleFavorite: (id: string) => void;
     onSelect: (id: string) => void;
+    onEdit: (id: string) => void;
 }
 
 export default function ActivityList({
@@ -14,7 +15,8 @@ export default function ActivityList({
     favoriteIds,
     selectedId,
     onToggleFavorite,
-    onSelect
+    onSelect,
+    onEdit
 }: ActivityListProps) {
     if (activities.length === 0) {
         return <p role="status">Geen Activiteiten gevonden.</p>;
@@ -30,6 +32,7 @@ export default function ActivityList({
                     isSelected={selectedId === activity.id}
                     onToggleFavorite={onToggleFavorite}
                     onSelect={onSelect}
+                    onEdit={onEdit}
                 />
             ))}
         </div>
