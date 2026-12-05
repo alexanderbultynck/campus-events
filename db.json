@@ -1,0 +1,37 @@
+{
+  "activities": [
+    {
+      "id": "a1",
+      "title": "Workshop Git & GitHub",
+      "category": "Workshop",
+      "description": "Leer samenwerken en versies beheren.",
+      "location": "Campus Kortrijk — Lokaal B204",
+      "capacity": 25,
+      "featured": true
+    },
+    {
+      "id": "a2",
+      "title": "Sportavond",
+      "category": "Sport",
+      "description": "Een sportieve avond met andere studenten.",
+      "location": "Sporthal campus",
+      "capacity": 40
+    },
+    {
+      "id": "a3",
+      "title": "Gastlezing AI",
+      "category": "Lezing",
+      "description": "Ontdek hoe AI toepassingen verandert.",
+      "location": "Aula 1",
+      "capacity": 0
+    },
+    {
+      "id": "a4",
+      "title": "Studieatelier",
+      "category": "Studie",
+      "description": "Werk samen en bereid je voor op de examens.",
+      "location": "Bibliotheek campus",
+      "capacity": 15
+    }
+  ]
+}

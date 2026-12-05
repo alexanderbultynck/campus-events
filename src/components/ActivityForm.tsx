@@ -2,161 +2,158 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import type { ActivityFormValues, CreateActivityInput } from '../types';
 import {
-    emptyActivityFormValues,
-    validateActivityForm,
-    type ActivityFormErrors,
+  emptyActivityFormValues,
+  validateActivityForm,
 } from '../utils/activityForm';
+import type { ActivityFormErrors } from '../utils/activityForm';
 
 interface ActivityFormProps {
-    initialValues: ActivityFormValues;
-    submitLabel: string;
-    onSave: (input: CreateActivityInput) => void;
-    onCancel?: () => void;
+  initialValues: ActivityFormValues;
+  submitLabel: string;
+  onSave: (input: CreateActivityInput) => void;
+  onCancel?: () => void;
 }
 
 export default function ActivityForm({
-    initialValues,
-    submitLabel,
-    onSave,
-    onCancel,
+  initialValues,
+  submitLabel,
+  onSave,
+  onCancel,
 }: ActivityFormProps) {
-    const [form, setForm] = useState<ActivityFormValues>(initialValues);
-    const [errors, setErrors] = useState<ActivityFormErrors>({});
+  const [form, setForm] = useState<ActivityFormValues>(initialValues);
+  const [errors, setErrors] = useState<ActivityFormErrors>({});
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>): void {
-        event.preventDefault();
+  function handleSubmit(event: FormEvent<HTMLFormElement>): void {
+    event.preventDefault();
+    const result = validateActivityForm(form);
+    setErrors(result.errors);
 
-        const result = validateActivityForm(form);
-        setErrors(result.errors);
-
-        if (result.input === null) {
-            return;
-        }
-
-        onSave(result.input);
-        setForm(emptyActivityFormValues);
-        setErrors({});
+    if (result.input === null) {
+      return;
     }
 
-    return (
-        <form className="activity-form" onSubmit={handleSubmit} noValidate>
-            <div className="form-grid">
-                <div className="form-field">
-                    <label htmlFor="activity-title">Titel</label>
-                    <input
-                        id="activity-title"
-                        type="text"
-                        value={form.title}
-                        aria-invalid={errors.title !== undefined}
-                        aria-describedby={errors.title ? 'title-error' : undefined}
-                        onChange={(e) => {
-                            const title = e.currentTarget.value;
-                            setForm((prev) => ({ ...prev, title }));
-                        }}
-                    />
-                    {errors.title && (
-                        <p id="title-error" className="form-error" role="alert">
-                            {errors.title}
-                        </p>
-                    )}
-                </div>
+    onSave(result.input);
+    setForm(emptyActivityFormValues);
+    setErrors({});
+  }
 
-                <div className="form-field">
-                    <label htmlFor="activity-category">Categorie</label>
-                    <select
-                        id="activity-category"
-                        value={form.category}
-                        aria-invalid={errors.category !== undefined}
-                        aria-describedby={errors.category ? 'category-error' : undefined}
-                        onChange={(e) => {
-                            const category = e.currentTarget.value;
-                            setForm((prev) => ({ ...prev, category }));
-                        }}
-                    >
-                        <option value="">-- Kies een categorie --</option>
-                        <option value="Workshop">Workshop</option>
-                        <option value="Sport">Sport</option>
-                        <option value="Lezing">Lezing</option>
-                        <option value="Sociaal">Sociaal</option>
-                    </select>
-                    {errors.category && (
-                        <p id="category-error" className="form-error" role="alert">
-                            {errors.category}
-                        </p>
-                    )}
-                </div>
+  return (
+    <form className="activity-form" onSubmit={handleSubmit} noValidate>
+      <div className="form-grid">
+        <div className="form-field">
+          <label htmlFor="form-title">Titel</label>
+          <input
+            id="form-title"
+            type="text"
+            value={form.title}
+            aria-invalid={errors.title !== undefined}
+            aria-describedby={errors.title ? 'form-title-error' : undefined}
+            onChange={(event) => {
+              const title = event.currentTarget.value;
+              setForm((previous) => ({ ...previous, title }));
+            }}
+          />
+          {errors.title && (
+            <p className="form-error" id="form-title-error" role="alert">
+              {errors.title}
+            </p>
+          )}
+        </div>
 
-                <div className="form-field">
-                    <label htmlFor="activity-location">Locatie</label>
-                    <input
-                        id="activity-location"
-                        type="text"
-                        value={form.location}
-                        aria-invalid={errors.location !== undefined}
-                        aria-describedby={errors.location ? 'location-error' : undefined}
-                        onChange={(e) => {
-                            const location = e.currentTarget.value;
-                            setForm((prev) => ({ ...prev, location }));
-                        }}
-                    />
-                    {errors.location && (
-                        <p id="location-error" className="form-error" role="alert">
-                            {errors.location}
-                        </p>
-                    )}
-                </div>
+        <div className="form-field">
+          <label htmlFor="form-category">Categorie</label>
+          <select
+            id="form-category"
+            value={form.category}
+            aria-invalid={errors.category !== undefined}
+            aria-describedby={errors.category ? 'form-category-error' : undefined}
+            onChange={(event) => {
+              const category = event.currentTarget.value;
+              setForm((previous) => ({ ...previous, category }));
+            }}
+          >
+            <option value="">Kies een categorie</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Sport">Sport</option>
+            <option value="Lezing">Lezing</option>
+            <option value="Studie">Studie</option>
+          </select>
+          {errors.category && (
+            <p className="form-error" id="form-category-error" role="alert">
+              {errors.category}
+            </p>
+          )}
+        </div>
 
-                <div className="form-field">
-                    <label htmlFor="activity-capacity">Capaciteit</label>
-                    <input
-                        id="activity-capacity"
-                        type="number"
-                        min="0"
-                        step="1"
-                        value={form.capacity}
-                        aria-invalid={errors.capacity !== undefined}
-                        aria-describedby={errors.capacity ? 'capacity-error' : undefined}
-                        onChange={(e) => {
-                            const capacity = e.currentTarget.value;
-                            setForm((prev) => ({ ...prev, capacity }));
-                        }}
-                    />
-                    {errors.capacity && (
-                        <p id="capacity-error" className="form-error" role="alert">
-                            {errors.capacity}
-                        </p>
-                    )}
-                </div>
+        <div className="form-field form-field--wide">
+          <label htmlFor="form-description">Beschrijving</label>
+          <textarea
+            id="form-description"
+            rows={3}
+            value={form.description}
+            aria-invalid={errors.description !== undefined}
+            aria-describedby={errors.description ? 'form-description-error' : undefined}
+            onChange={(event) => {
+              const description = event.currentTarget.value;
+              setForm((previous) => ({ ...previous, description }));
+            }}
+          />
+          {errors.description && (
+            <p className="form-error" id="form-description-error" role="alert">
+              {errors.description}
+            </p>
+          )}
+        </div>
 
-                <div className="form-field form-field--wide">
-                    <label htmlFor="activity-description">Beschrijving</label>
-                    <textarea
-                        id="activity-description"
-                        rows={3}
-                        value={form.description}
-                        aria-invalid={errors.description !== undefined}
-                        aria-describedby={errors.description ? 'description-error' : undefined}
-                        onChange={(e) => {
-                            const description = e.currentTarget.value;
-                            setForm((prev) => ({ ...prev, description }));
-                        }}
-                    />
-                    {errors.description && (
-                        <p id="description-error" className="form-error" role="alert">
-                            {errors.description}
-                        </p>
-                    )}
-                </div>
-            </div>
+        <div className="form-field">
+          <label htmlFor="form-location">Locatie</label>
+          <input
+            id="form-location"
+            type="text"
+            value={form.location}
+            aria-invalid={errors.location !== undefined}
+            aria-describedby={errors.location ? 'form-location-error' : undefined}
+            onChange={(event) => {
+              const location = event.currentTarget.value;
+              setForm((previous) => ({ ...previous, location }));
+            }}
+          />
+          {errors.location && (
+            <p className="form-error" id="form-location-error" role="alert">
+              {errors.location}
+            </p>
+          )}
+        </div>
 
-            <div className="form-actions">
-                <button type="submit">{submitLabel}</button>
-                {onCancel && (
-                    <button type="button" onClick={onCancel}>
-                        Annuleren
-                    </button>
-                )}
-            </div>
-        </form>
-    );
+        <div className="form-field">
+          <label htmlFor="form-capacity">Capaciteit</label>
+          <input
+            id="form-capacity"
+            type="number"
+            min="0"
+            step="1"
+            value={form.capacity}
+            aria-invalid={errors.capacity !== undefined}
+            aria-describedby={errors.capacity ? 'form-capacity-error' : undefined}
+            onChange={(event) => {
+              const capacity = event.currentTarget.value;
+              setForm((previous) => ({ ...previous, capacity }));
+            }}
+          />
+          {errors.capacity && (
+            <p className="form-error" id="form-capacity-error" role="alert">
+              {errors.capacity}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="form-actions">
+        <button type="submit">{submitLabel}</button>
+        {onCancel && (
+          <button type="button" onClick={onCancel}>Annuleren</button>
+        )}
+      </div>
+    </form>
+  );
 }

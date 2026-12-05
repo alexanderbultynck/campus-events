@@ -172,6 +172,7 @@ a {
   }
 }
 
+/* Nieuw in les 3: interactie en filters. */
 .favorite-count {
   margin: 0;
   padding: 0.35rem 0.7rem;
@@ -260,6 +261,7 @@ select:focus-visible {
   }
 }
 
+/* Nieuw in les 4: formulieren en bewerken. */
 .activity-form {
   padding: 1.5rem;
   background: #fff;
@@ -331,4 +333,9 @@ select:focus-visible {
   .form-grid {
     grid-template-columns: 1fr;
   }
+}
+
+textarea:focus-visible {
+  outline: 3px solid #da8a18;
+  outline-offset: 2px;
 }
